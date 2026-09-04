@@ -3,11 +3,15 @@ const cors = require('cors');
 const app = express();
 const aiRoutes = require("./routes/ai.route");
 
-app.post("/", (req, res) => {
-    console.log("Home route is working!");
-})
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "*",
+  methods: ["GET", "POST"],
+}));
 app.use(express.json());
-app.use(cors());
 app.use("/ai", aiRoutes);
 
-module.exports=app;
+app.get("/", (req, res) => {
+  res.send("AI Code Reviewer API is live!");
+});
+
+module.exports = app;

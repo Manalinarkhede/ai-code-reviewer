@@ -23,7 +23,7 @@ const [review, setReview] = useState('');
     setReview("");
 
     const response = await axios.post(
-      "http://localhost:3000/ai/get-review",
+      `${import.meta.env.VITE_BACKEND_URL}/ai/get-review`,
       { code }
     );
 
